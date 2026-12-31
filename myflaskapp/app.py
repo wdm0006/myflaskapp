@@ -34,6 +34,8 @@ def create_app(config_object=ProdConfig):
 
     if config_object == ProdConfig:
         app.config['SQLALCHEMY_DATABASE_URI'] = os.environ['DATABASE_URL']
+        if not os.environ.get('MYFLASKAPP_SECRET'):
+            raise RuntimeError('Set MYFLASKAPP_SECRET before running in production.')
 
     register_extensions(app)
     register_blueprints(app)

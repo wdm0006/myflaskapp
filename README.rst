@@ -13,6 +13,12 @@ A live example can be found here:
 
 `CookieCutter Flask Demo <https://cookiecutterflask.herokuapp.com>`_
 
+.. warning::
+
+    This template is no longer maintained. It only runs on Python 2.7 and pins old releases of Flask, Werkzeug,
+    Jinja2 and SQLAlchemy that have published security vulnerabilities and no fixes for those versions. Treat it as a
+    reference, and do not deploy it or start a new project from it without upgrading those dependencies first.
+
 Quickstart
 ----------
 
@@ -50,6 +56,11 @@ Deployment
 ----------
 
 In your production environment, make sure the ``MYFLASKAPP_ENV`` environment variable is set to ``"prod"``.
+
+The production config also needs these variables, and the app refuses to start without them:
+
+- ``DATABASE_URL``: the database connection URL.
+- ``MYFLASKAPP_SECRET``: a long random value that signs sessions and password-reset links.
 
 
 Shell
